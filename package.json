@@ -1,0 +1,14 @@
+{
+  "name": "agending",
+  "private": true,
+  "packageManager": "pnpm@10.4.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:agent": "pnpm --filter agent dev",
+    "dev:worker": "pnpm --filter worker dev"
+  }
+}

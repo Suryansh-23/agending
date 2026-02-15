@@ -1,0 +1,14 @@
+{
+  "name": "@agending/shared",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "viem": "2.21.48"
+  },
+  "devDependencies": {
+    "typescript": "5.8.2"
+  }
+}

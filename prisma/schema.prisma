@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Sku {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  tags        String
+  basePrice   String
+  currency    String
+  assetKey    String
+  previewKey  String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Invoice {
+  id          String   @id @default(uuid())
+  buyerWallet String
+  payTo       String
+  token       String
+  amount      String
+  memo        String
+  status      String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+}
