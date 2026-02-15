@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
+import { BoltIcon } from "@/components/icons/AppIcons"
 
-const messages = [
+const seedMessages = [
   {
     role: "assistant",
     text: "Tell me what you want and I will bundle it for you.",
@@ -20,53 +21,141 @@ const messages = [
 ]
 
 export function ChatPanel(): React.JSX.Element {
+  const [messages, setMessages] = React.useState(seedMessages)
+  const [input, setInput] = React.useState("")
   const [status, setStatus] = React.useState<
     "idle" | "connected" | "error"
   >("idle")
+  const sessionId = React.useMemo(
+    () => ("randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}`),
+    [],
+  )
 
   React.useEffect(() => {
-    const source = new EventSource("http://localhost:8788/agent/events")
+    const baseUrl = process.env.NEXT_PUBLIC_AGENT_URL ?? "http://localhost:8788"
+    const source = new EventSource(`${baseUrl}/agent/events`)
     source.onopen = () => setStatus("connected")
     source.onerror = () => setStatus("error")
+    source.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data) as {
+          message?: string
+          type?: string
+        }
+        if (data?.message === "chat received") {
+          setMessages((prev) => [
+            ...prev,
+            {
+              role: "assistant",
+              text: "Agent received your request. Processing...",
+            },
+          ])
+        }
+      } catch {
+        return
+      }
+    }
     return () => source.close()
   }, [])
+
+  const handleSend = async (): Promise<void> => {
+    if (!input.trim()) return
+    const nextMessage = { role: "user", text: input }
+    setMessages((prev) => [...prev, nextMessage])
+    setInput("")
+    try {
+      const baseUrl = process.env.NEXT_PUBLIC_AGENT_URL ?? "http://localhost:8788"
+      await fetch(`${baseUrl}/agent/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, message: nextMessage.text }),
+      })
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: "Agent is offline. Start apps/agent to receive replies.",
+        },
+      ])
+      setStatus("error")
+    }
+  }
+
   return (
-    <Card className="flex h-full flex-col gap-4 p-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-semibold">Chat</p>
-          <p className="text-xs text-foreground/60">manager agent</p>
+    <Card className="flex h-full flex-col overflow-hidden border border-border/50 bg-card/60 shadow-lg backdrop-blur-xl">
+      <div className="flex items-center justify-between border-b border-border/40 bg-background/50 p-4">
+        <div className="space-y-0.5">
+          <p className="text-sm font-medium">Agent Chat</p>
+          <p className="text-xs text-muted-foreground">Orchestrator online</p>
         </div>
-        <div
-          className={
-            status === "connected"
-              ? "h-3 w-3 rounded-full bg-poppy-accent"
-              : "h-3 w-3 rounded-full bg-foreground/30"
-          }
-        />
+        <div className="flex items-center gap-2">
+          <div
+            className={cn(
+              "h-2 w-2 rounded-full",
+              status === "connected" ? "bg-emerald-500 animate-glow" : "bg-muted-foreground/30",
+            )}
+          />
+          <span className="text-xs text-muted-foreground capitalize">{status}</span>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto">
+      <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
         {messages.map((message, index) => (
           <div
             key={`${message.role}-${index}`}
-            className={
+            className={cn(
+              "max-w-[85%] rounded-xl p-3 text-sm shadow-sm",
               message.role === "assistant"
-                ? "self-start rounded-2xl bg-poppy-highlight/60 px-4 py-3 text-sm"
-                : "self-end rounded-2xl bg-poppy-shell/60 px-4 py-3 text-sm"
-            }
+                ? "self-start bg-muted text-foreground"
+                : "self-end bg-primary text-primary-foreground",
+            )}
           >
-            <p className="text-xs uppercase tracking-wide text-foreground/60">
-              {message.role}
-            </p>
-            <p className="mt-1 text-sm">{message.text}</p>
+            <p className="leading-relaxed">{message.text}</p>
           </div>
         ))}
-      </div>
-      <div className="flex flex-col gap-3">
-        <div className="rounded-2xl border border-foreground/10 bg-white/80 px-4 py-3 text-sm text-foreground/60">
-          Ask for bundles, discounts, or store credit.
+        <div className="rounded-2xl border border-border/60 bg-background/70 p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium">Bundle preview</p>
+              <p className="text-xs text-muted-foreground">Generated by agent</p>
+            </div>
+            <span className="text-xs text-muted-foreground">26 aUSD</span>
+          </div>
+          <div className="mt-3 grid gap-2 text-xs text-muted-foreground">
+            <div className="flex items-center justify-between">
+              <span>Code Fragment</span>
+              <span>12 aUSD</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Alpha Report</span>
+              <span>14 aUSD</span>
+            </div>
+          </div>
         </div>
-        <Button>Generate invoice</Button>
+      </div>
+      <div className="border-t border-border/40 bg-background/50 p-4 space-y-3">
+        <form
+          className="flex items-center gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            void handleSend()
+          }}
+        >
+          <div className="relative flex-1">
+            <input
+              className="w-full rounded-xl border border-border/60 bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+              placeholder="Ask for bundles, discounts, or store credit..."
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+            />
+          </div>
+          <button
+            type="submit"
+            className="rounded-xl border border-border/60 bg-background px-4 py-3 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <BoltIcon />
+          </button>
+        </form>
       </div>
     </Card>
   )

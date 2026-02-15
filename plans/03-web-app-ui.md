@@ -1,8 +1,9 @@
-# Phase 3 — Web App UI (Storefront + Chat + Claim)
+# Phase 3 — Web App UI (Modern Minimalist Pivot)
 
 ## Objective
 Deliver the user-facing experience: browse → chat → invoice → pay → claim,
-with a "poppy vending machine" aesthetic and embedded chat.
+with a high-polish, "Linear-style" chat-first vending interface.
+Focus on clean typography (Inter), subtle borders, backdrop blurs, and a neutral Zinc palette with deep indigo accents.
 
 ## Routes
 - `/` catalog (3–6 SKUs)
@@ -23,22 +24,24 @@ stateDiagram-v2
   Claim --> [*]
 ```
 
-## Visual direction (pastel poppy)
-- Palette: soft coral/peach, warm cream, muted teal accents
-- Materials: rounded plastic shell + glossy highlights
-- Typography: playful, slightly rounded display font for headings; clean sans for body
-- Motif: slot windows, product capsules, lever-like CTA
+## Visual Direction (Linear/Vercel Aesthetic)
+- **Palette**: Neutral Zinc/Slate (cool grays), stark black/white contrast.
+- **Accents**: Deep Indigo/Blurple for primary actions; subtle borders (`border-border/40`).
+- **Materials**: Matte surfaces, backdrop blurs (`backdrop-blur-xl`), subtle gradients.
+- **Typography**: Inter (sans-serif), clean, legible, `tracking-tight` headings.
+- **Motif**: Floating panels, precision, "software-as-tool", minimalist.
 
-## UI system
-- Use shadcn/ui as the base component library
-- Override tokens + components to fit the vending aesthetic
+## UI System
+- Use shadcn/ui (Zinc theme) as the base component library.
+- Customize radius to `0.5rem` or `0.375rem`.
+- Focus on `ring-offset`, `focus-visible`, and micro-interactions.
 
-## Component plan
-- `VendingShell` (chrome + frame)
-- `ProductSlots` (SKU capsules)
-- `ChatPanel` (embedded right-side or lower panel)
-- `InvoicePanel` (amount, token, memo)
-- `ClaimPanel` (download links)
+## Component Plan
+- `VendingShell`: Clean, floating container with subtle border and shadow.
+- `ProductGrid`: Grid of `ProductSlot` cards (simple, image + text + price).
+- `ChatPanel`: Minimalist chat interface (no heavy bubbles, clean input).
+- `InvoiceDrawer`: Slide-up or fly-out panel with receipt-like details.
+- `ClaimPanel`: Simple, clean download/access view.
 
 ## Pseudocode (invoice panel)
 ```
@@ -49,5 +52,6 @@ render InvoicePanel:
 ```
 
 ## References
-- privy-next-tempo layout + auth patterns
-- examples/payments App.tsx for memo + feePayer
+- Linear, Vercel, Raycast design systems.
+- `privy-next-tempo` layout + auth patterns.
+- `examples/payments` App.tsx for memo + feePayer.

@@ -1,29 +1,32 @@
 import * as React from "react"
 import { Badge } from "@/components/ui/badge"
-import { ProductSlot } from "@/components/vending/ProductSlot"
-
-const sampleSkus = [
-  { title: "Code Fragment", tag: "dev kit", price: "12 aUSD" },
-  { title: "Alpha Report", tag: "insight", price: "18 aUSD" },
-  { title: "Prompt Pack", tag: "creative", price: "9 aUSD" },
-  { title: "Art Pack", tag: "visual", price: "14 aUSD" },
-]
+import { VendingItemCard } from "@/components/vending/VendingItemCard"
+import { catalogItems } from "@/lib/catalog"
 
 export function VendingPanel(): React.JSX.Element {
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-semibold font-display">agending</h1>
-          <p className="text-sm text-foreground/70">
-            poppy vending machine storefront
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-semibold tracking-tight">
+            agending
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Vending machine for premium agent bundles.
           </p>
         </div>
-        <Badge>Tempo testnet</Badge>
+        <div className="flex items-center gap-2">
+          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+            Tempo testnet
+          </Badge>
+          <Badge className="bg-muted/60">live inventory</Badge>
+        </div>
       </div>
-      <div className="grid grid-cols-2 gap-4">
-        {sampleSkus.map((sku) => (
-          <ProductSlot key={sku.title} {...sku} />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2" onDragOver={(event) => event.preventDefault()}>
+        {catalogItems.map((sku) => (
+          <div key={sku.id} className="animate-pop">
+            <VendingItemCard {...sku} />
+          </div>
         ))}
       </div>
     </div>

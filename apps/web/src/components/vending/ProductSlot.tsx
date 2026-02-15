@@ -7,16 +7,16 @@ export function ProductSlot(props: ProductSlot.Props): React.JSX.Element {
   return (
     <Card
       className={cn(
-        "flex flex-col gap-3 rounded-[20px] bg-white/90 p-4",
+        "flex flex-col gap-3 overflow-hidden rounded-lg border bg-card p-4 transition-colors hover:bg-muted/50",
         className,
       )}
     >
-      <div className="h-20 rounded-2xl bg-poppy-highlight" />
-      <div>
-        <p className="text-sm font-semibold">{title}</p>
-        <p className="text-xs text-foreground/60">{tag}</p>
+      <div className="aspect-square w-full rounded-md bg-muted/80" />
+      <div className="space-y-1">
+        <p className="font-medium leading-none">{title}</p>
+        <p className="text-xs text-muted-foreground">{tag}</p>
       </div>
-      <div className="mt-auto text-sm font-semibold">{price}</div>
+      <div className="mt-auto text-sm font-medium">{price}</div>
     </Card>
   )
 }

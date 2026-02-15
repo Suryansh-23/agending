@@ -4,6 +4,13 @@ const config: Config = {
   darkMode: ["class"],
   content: ["./src/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
     extend: {
       colors: {
         border: "hsl(var(--border))",
@@ -19,6 +26,10 @@ const config: Config = {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
@@ -27,22 +38,13 @@ const config: Config = {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
-        poppy: {
-          shell: "hsl(var(--poppy-shell))",
-          highlight: "hsl(var(--poppy-highlight))",
-          accent: "hsl(var(--poppy-accent))",
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
         },
       },
       borderRadius: {
@@ -50,12 +52,44 @@ const config: Config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      boxShadow: {
-        pop: "0 12px 24px -12px hsl(var(--shadow))",
+      keyframes: {
+        float: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-6px)" },
+        },
+        glow: {
+          "0%, 100%": { opacity: "0.6" },
+          "50%": { opacity: "1" },
+        },
+        jiggle: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "40%": { transform: "translateY(-4px)" },
+          "70%": { transform: "translateY(2px)" },
+        },
+        pop: {
+          "0%": { transform: "scale(0.96)", opacity: "0" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+        burst: {
+          "0%": { transform: "scale(0.6)", opacity: "0" },
+          "40%": { transform: "scale(1)", opacity: "0.8" },
+          "100%": { transform: "scale(1.6)", opacity: "0" },
+        },
+        shimmer: {
+          "0%": { transform: "translateX(-120%)" },
+          "100%": { transform: "translateX(120%)" },
+        },
+      },
+      animation: {
+        float: "float 5s ease-in-out infinite",
+        glow: "glow 2.4s ease-in-out infinite",
+        jiggle: "jiggle 0.5s ease-in-out",
+        pop: "pop 0.25s ease-out",
+        burst: "burst 0.5s ease-out",
+        shimmer: "shimmer 2.2s ease-in-out infinite",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
       },
     },
   },

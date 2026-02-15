@@ -1,17 +1,12 @@
 import type { Metadata } from "next"
-import { DM_Sans, Fredoka } from "next/font/google"
+import { Inter } from "next/font/google"
 import "./globals.css"
+import { Providers } from "./providers"
 
-const fontSans = DM_Sans({
+const fontSans = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
-})
-
-const fontDisplay = Fredoka({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
 })
 
 export const metadata: Metadata = {
@@ -24,9 +19,9 @@ export default function RootLayout(
 ): React.JSX.Element {
   const { children } = props
   return (
-    <html lang="en">
-      <body className={`${fontSans.variable} ${fontDisplay.variable} font-sans`}>
-        {children}
+    <html lang="en" className="dark">
+      <body className={`${fontSans.variable} font-sans antialiased`}>
+        <Providers>{children}</Providers>
       </body>
     </html>
   )
