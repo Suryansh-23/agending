@@ -6,21 +6,56 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#FFF3EA",
-        foreground: "#3A2E2A",
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
         poppy: {
-          shell: "#F7A7A2",
-          highlight: "#FFD8C5",
-          accent: "#78C2C4",
+          shell: "hsl(var(--poppy-shell))",
+          highlight: "hsl(var(--poppy-highlight))",
+          accent: "hsl(var(--poppy-accent))",
         },
       },
       borderRadius: {
-        lg: "14px",
-        md: "10px",
-        sm: "8px",
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        pop: "0 12px 24px -12px rgba(58,46,42,0.35)",
+        pop: "0 12px 24px -12px hsl(var(--shadow))",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
       },
     },
   },

@@ -6,6 +6,9 @@
 - Defined UI direction (poppy vending machine) and shadcn/ui base system.
 - Added agent SKU sourcing scope and Access Key policy notes.
 - Created `agending/AGENTS.md` with workflow and tooling guidance.
+- Implemented shadcn base tokens, fonts, and UI components in `apps/web`.
+- Added vending shell, product slots, chat panel, and invoice drawer UI.
+- Wired chat panel to agent SSE status indicator.
 
 ### Notes
 - LLM provider: Gemini 3 Flash (Google AI Studio API).
